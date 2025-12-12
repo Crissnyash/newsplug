@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NewsPlug Video Feed</title>
+<link rel="stylesheet" href="plugin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="plugin.js"></script>
+<script src="comments.js"></script>
+<script src="feed.js"></script>
+<script src="sidebar.js"></script>
+<script src="auth.js"></script>
+<script src="search.js"></script>
+<script src="profile.js"></script>
+<script src="utils.js"></script>
+</head>
+<body>
+
+<!-- Auth Buttons -->
+<div class="auth-controls">
+  <button id="loginBtn">Login</button>
+  <button id="signupBtn">Sign Up</button>
+</div>
+
+<!-- Search Input -->
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search posts...">
+</div>
+
+<!-- Video Feed Container -->
+<div id="news-plugin-container"></div>
+
+<!-- Sidebar -->
+<div id="news-plugin-sidebar"></div>
+
+<!-- Profile Popup -->
+<div id="profilePopup" style="display:none;"></div>
+
+<script>
+  // Initialize modules
+  VideoFeedPlugin.init({
+    container: "#news-plugin-container",
+    supabaseUrl: NewsConfig.supabaseUrl,
+    supabaseKey: NewsConfig.supabaseKey
+  });
+  initAuth();
+  initSearch();
+  loadSidebar();
+</script>
+</body>
+</html>
